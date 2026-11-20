@@ -16,8 +16,7 @@ fn test_spec() -> @actor.Spec {
 test "absent AscendCL is an explicit error" {
   assert_true(
     try @ascend.Runtime::open("/no-such-lunakine-library.so") catch {
-      @ascend.ExecutionError(message) =>
-        message.has_prefix("AscendCL unavailable")
+      ExecutionError(message) => message.has_prefix("AscendCL unavailable")
     } noraise {
       _ => false
     },
@@ -79,7 +78,7 @@ test "software ABI fixture releases partial preparation and propagates execution
   let session = runtime.prepare("fail-execute.om", spec)
   assert_true(
     try session.run_into([1.0, 2.0], [3.0], [0.0]) catch {
-      @ascend.ExecutionError(message) => message == "aclmdlExecute: 77"
+      ExecutionError(message) => message == "aclmdlExecute: 77"
     } noraise {
       _ => false
     },
