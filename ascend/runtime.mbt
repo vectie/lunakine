@@ -1,7 +1,8 @@
 ///|
+#derive(Debug)
 pub suberror AscendError {
   ExecutionError(String)
-} derive(Debug)
+}
 
 ///|
 pub extend AscendError with @debug.Debug::{to_repr}

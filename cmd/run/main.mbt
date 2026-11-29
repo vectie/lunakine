@@ -1,8 +1,9 @@
 ///|
+#derive(FromJson)
 struct Input {
   history : Array[Double]
   goals : Array[Double]
-} derive(FromJson)
+}
 
 ///|
 pub extend Input with @json.FromJson::{from_json}

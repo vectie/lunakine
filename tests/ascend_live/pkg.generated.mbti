@@ -10,11 +10,13 @@ import {
 // Errors
 
 // Types and methods
-type Fixture derive(@json.FromJson)
-pub fn Fixture::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#derive(@json.FromJson)
+type Fixture
+pub fn Fixture::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 
-type Sample derive(@json.FromJson)
-pub fn Sample::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#derive(@json.FromJson)
+type Sample
+pub fn Sample::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 
 // Type aliases
 

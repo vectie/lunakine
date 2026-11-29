@@ -1,15 +1,17 @@
 ///|
+#derive(FromJson)
 struct Sample {
   history : Array[Array[Double]]
   goals : Array[Double]
   libtorch_actions : Array[Double]
   reference_actions : Array[Double]
-} derive(FromJson)
+}
 
 ///|
+#derive(FromJson)
 struct Fixture {
   cases : Array[Sample]
-} derive(FromJson)
+}
 
 ///|
 pub extend Sample with @json.FromJson::{from_json}

@@ -1,17 +1,19 @@
 ///|
+#derive(Debug)
 pub suberror ActorError {
   InvalidActor(String)
-} derive(Debug)
+}
 
 ///|
 pub extend ActorError with @debug.Debug::{to_repr}
 
 ///|
+#derive(ToJson, FromJson, Debug)
 pub(all) struct Normalization {
   mean : Array[Double]
   variance : Array[Double]
   epsilon : Double
-} derive(ToJson, FromJson, Debug)
+}
 
 ///|
 pub extend Normalization with ToJson::{to_json}
@@ -25,6 +27,7 @@ pub extend Normalization with @debug.Debug::{to_repr}
 ///|
 /// One batch-one ELU encoder/decoder program. Width arrays include input and
 /// output widths. The encoder output is tanh-activated; decoder output is linear.
+#derive(ToJson, FromJson, Debug)
 pub(all) struct Spec {
   format : String
   history_frames : Int32
@@ -34,7 +37,7 @@ pub(all) struct Spec {
   observation_norm : Normalization
   goal_norm : Normalization
   action_mask : Array[Double]
-} derive(ToJson, FromJson, Debug)
+}
 
 ///|
 pub extend Spec with ToJson::{to_json}

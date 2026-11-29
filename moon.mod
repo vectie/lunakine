@@ -13,5 +13,5 @@ license = "Apache-2.0"
 readme = "README.mbt.md"
 
 import {
-  "moonbitlang/async@0.20.2",
+  "moonbitlang/async@0.22.11",
 }

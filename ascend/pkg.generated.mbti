@@ -9,9 +9,10 @@ import {
 // Values
 
 // Errors
+#derive(@debug.Debug)
 pub suberror AscendError {
   ExecutionError(String)
-} derive(@debug.Debug)
+}
 pub fn AscendError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
@@ -20,7 +21,7 @@ pub struct Runtime {
 }
 pub fn Runtime::close(Self) -> Unit raise AscendError
 pub fn Runtime::open(String) -> Self raise AscendError
-pub fn Runtime::prepare(Self, String, @actor.Spec, device? : Int) -> Session raise
+pub fn Runtime::prepare(Self, String, @actor.Spec, device? : Int32) -> Session raise
 
 pub struct Session {
   // private fields

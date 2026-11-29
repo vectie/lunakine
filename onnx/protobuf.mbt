@@ -9,7 +9,7 @@ fn integer(output : @buffer.Buffer, field : Int32, value : Int32) -> Unit {
 fn message(output : @buffer.Buffer, field : Int32, value : BytesView) -> Unit {
   output.write_leb128((field * 8 + 2).reinterpret_as_uint())
   output.write_leb128(value.length().to_uint64())
-  output.write_bytes(value)
+  output.write_bytesview(value)
 }
 
 ///|
