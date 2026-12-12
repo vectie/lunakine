@@ -1,5 +1,7 @@
 # LunaKine
 
+[中文文档](README_CN.md) | [Product Contract](docs/PRODUCT_CONTRACT.md)
+
 LunaKine is a native actor inference runtime initially targeting compiled models
 on Huawei Ascend. It lives in its own repository, separate from LunaFlux (LLM
 inference) and MoonRobo (LibTorch/CUDA training and robot control).
